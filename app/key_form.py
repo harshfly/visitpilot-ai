@@ -41,11 +41,11 @@ def verify(keys, events, endpoint=None, workspace=None):
 class KeyForm:
     def __init__(self, root):
         self.root = root
-        root.title("Repair Agent | Keys and LangSmith")
+        root.title("VisitPilot AI | Keys and LangSmith")
         root.resizable(False, False)
         frame = ttk.Frame(root, padding=20)
         frame.pack()
-        ttk.Label(frame, text="Repair Agent API keys", font=("Segoe UI", 16, "bold")).grid(
+        ttk.Label(frame, text="VisitPilot AI keys", font=("Segoe UI", 16, "bold")).grid(
             row=0, column=0, columnspan=4, sticky="w"
         )
         ttk.Label(

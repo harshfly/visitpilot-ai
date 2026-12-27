@@ -24,7 +24,7 @@ from app.setup import doctor, setup
 cli = typer.Typer(
     no_args_is_help=True,
     pretty_exceptions_enable=False,
-    help="Repair visits • simulated calls only",
+    help="VisitPilot AI • simulated repair calls. Put --offline or --fixture before the command.",
 )
 cli.command()(setup)
 cli.command()(doctor)
@@ -132,7 +132,7 @@ def run_cases():
 def schedule():
     """Separate safe dispatch from visits that still need review."""
     rows = db.schedule()
-    print("Repair visits •", tomorrow(), "IST")
+    print("VisitPilot AI • Repair visits •", tomorrow(), "IST")
     for status, title in [
         ("confirmed", "Confirmed / dispatch"),
         ("held", "Held / review first"),
