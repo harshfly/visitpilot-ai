@@ -48,6 +48,7 @@ class State(TypedDict, total=False):
     turns: list[dict]
     extraction: dict
     clarify_count: dict
+    clarifying: str | None
     freed_slot: dict | None
     needs_human: bool
     priority: str

@@ -32,6 +32,8 @@ def prompt(s):
             + ", ".join(SLOTS[k] for k in s["offered"])
         )
     fields = missing(s)
+    if s.get("clarifying") in fields:
+        fields = [s["clarifying"]]
     if not fields:
         return local(
             s,
@@ -114,12 +116,13 @@ def detail(s, db, phone, models):
     fields = missing(s)
     if fields:
         counts = s["clarify_count"]
-        if any(counts.get(f) for f in fields):
-            s["error"] = "Still missing or vague: " + ", ".join(fields)
-        else:
-            for f in fields:
-                counts[f] = 1
-            s["route"] = "detail"
+        # A clarification for one field must not use up the others' attempts.
+        field = "preferred_slot" if x["slot_clarity"] == "vague" else fields[0]
+        if counts.get(field):
+            s["error"] = "Still missing or vague: " + field
+            return s
+        counts[field] = 1
+        s.update(route="detail", clarifying=field)
     elif phone.more() or (phone.script is None and not s.get("answered")):
         s["route"] = "detail"
     return s
