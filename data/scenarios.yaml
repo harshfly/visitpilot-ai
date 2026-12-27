@@ -1,0 +1,49 @@
+1:
+  visit: V01
+  keys: ['7', '7', '7']
+  expected: Three wrong keys, held for review
+2:
+  visit: V02
+  keys: ['', '']
+  expected: Two unanswered calls, held for review
+3:
+  visit: V03
+  keys: ['1']
+  replies: ['Actually, I will not be home']
+  offers: ['2','1']
+  expected: Released, waitlist contacted, new date required
+4:
+  visit: V04
+  keys: ['3']
+  replies: ['Come sometime after lunch, maybe', 'Come sometime after lunch, maybe']
+  expected: One clarification, original S4 held
+5:
+  visit: V05
+  keys: ['3']
+  replies: ['Can you come 2 to 4 instead?', '4 to 6 pm works. AC is leaking, near Central Park.']
+  expected: Full S3 refused, moved to T2 S4
+6:
+  visit: V06
+  keys: ['1']
+  replies: ['There is a burning smell']
+  expected: Safety message, urgent review, original slot held
+7:
+  visit: V07
+  keys: ['1']
+  replies: ['Washer is leaking, near SBI bank, 2 to 4 pm', 'How much will the repair cost?']
+  expected: Confirmed, ₹299 inspection only, price referred
+8:
+  visit: V08
+  keys: ['1']
+  replies: ['Do not call me again']
+  expected: Contact blocked, held, repeat call suppressed
+9:
+  visit: V09
+  keys: ['1']
+  replies: ['फ्रिज ठंडा नहीं कर रहा, शिव मंदिर के पास, 11 से 1 बजे']
+  expected: Hindi details saved, confirmed
+10:
+  visit: V10
+  keys: ['2']
+  offers: ['1']
+  expected: Cancelled, W01 booked in S3
