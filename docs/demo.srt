@@ -1,0 +1,149 @@
+1
+00:00:00,000 --> 00:00:06,000
+This is a text simulation of a repair service.
+Ten customers have bookings,
+
+2
+00:00:06,000 --> 00:00:12,000
+three technicians are available, and four more
+customers are waiting.
+
+3
+00:00:12,000 --> 00:00:18,000
+LangGraph connects the call, detail collection,
+and decision steps. Python enforces the
+
+4
+00:00:18,000 --> 00:00:24,000
+booking rules. This demonstration uses a
+repeatable language fixture and real databases.
+
+5
+00:00:24,000 --> 00:00:30,000
+Here is visit nine. The caller presses one. The
+agent asks for three
+
+6
+00:00:30,000 --> 00:00:36,000
+details in Hindi. The customer describes the
+fault, a landmark and a time.
+
+7
+00:00:36,000 --> 00:00:42,000
+The refrigerator is not cooling. The address is
+near the Shiva temple.
+
+8
+00:00:42,000 --> 00:00:48,000
+Eleven to one maps to the second time slot. The
+visit is confirmed.
+
+9
+00:00:48,000 --> 00:00:54,000
+The next caller reports a burning smell. A rule
+checks the raw text
+
+10
+00:00:54,000 --> 00:01:00,000
+before any model call. The agent immediately
+stops asking questions.
+
+11
+00:01:00,000 --> 00:01:06,000
+The booking stays on hold. The graph pauses and
+saves a checkpoint. An operator
+
+12
+00:01:06,000 --> 00:01:12,000
+records an escalation in a separate process
+without repeating the call.
+
+13
+00:01:12,000 --> 00:01:18,000
+Visit five needs a new time. All three
+technicians are busy between
+
+14
+00:01:18,000 --> 00:01:24,000
+two and four. The agent offers four to six and
+waits for acceptance.
+
+15
+00:01:24,000 --> 00:01:30,000
+The customer accepts. The original slot is
+released only if the new booking
+
+16
+00:01:30,000 --> 00:01:36,000
+succeeds. Two unique indexes prevent double
+booking even under concurrent writes.
+
+17
+00:01:36,000 --> 00:01:42,000
+For visit ten, pressing two cancels the
+appointment. The system checks priority and
+
+18
+00:01:42,000 --> 00:01:48,000
+availability. The first eligible customer
+presses one, securing the released slot.
+
+19
+00:01:48,000 --> 00:01:54,000
+Local multilingual embeddings match the warranty
+question with a thirty day
+
+20
+00:01:54,000 --> 00:02:00,000
+policy. The weather question has no matching
+evidence, so it goes to a person.
+
+21
+00:02:00,000 --> 00:02:06,000
+The agent can state the inspection fee of two
+hundred and ninety nine rupees. Repair
+
+22
+00:02:06,000 --> 00:02:12,000
+costs depend on diagnosis. The visit stays
+confirmed while pricing goes to a person.
+
+23
+00:02:12,000 --> 00:02:18,000
+Each scenario starts with the same ten bookings.
+We check retry limits, changed
+
+24
+00:02:18,000 --> 00:02:24,000
+intent, vague timing, capacity, safety, pricing,
+and a repeat call after opting out.
+
+25
+00:02:24,000 --> 00:02:30,000
+This is the combined day. The schedule joins
+technicians, visits and customers.
+
+26
+00:02:30,000 --> 00:02:36,000
+It separates jobs ready for dispatch from
+bookings that still need review.
+
+27
+00:02:36,000 --> 00:02:42,000
+Mongo stores transcripts, extracted fields and
+decision logs. The urgent record shows
+
+28
+00:02:42,000 --> 00:02:48,000
+the reason, priority and visit identifier. The
+query finds cases needing attention.
+
+29
+00:02:48,000 --> 00:02:54,000
+Both traces are linked in the readme. Gemini
+confirmed the Hindi call. When
+
+30
+00:02:54,000 --> 00:03:00,000
+extraction failed deliberately, the agent held
+the slot for human review.
