@@ -1,0 +1,62 @@
+name: VisitPilot checks
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+      LANGSMITH_TRACING: "false"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install and check dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Check local mode
+        run: |
+          python -m pytest -q
+          python -m app.cli --offline run-cases
+      - name: Start disposable databases
+        run: docker compose up -d --wait --wait-timeout 120
+      - name: Exercise PostgreSQL and MongoDB without provider keys
+        env:
+          REPAIR_TEST_POSTGRES: "1"
+        run: |
+          python -m pytest -q
+          python -m app.cli --fixture run-cases
+          python -m app.cli --fixture seed
+          python -m app.cli --fixture run-day
+          python - <<'PY'
+          from collections import Counter
+          from app.db.postgres import Database
+          from app.db.mongo import mongo
+
+          db = Database()
+          rows = db.schedule()
+          assert Counter(row["status"] for row in rows) == {"held": 5, "confirmed": 5}
+          urgent = db.rows("SELECT run_id FROM handoffs WHERE priority='urgent' AND visit_id='V06'")
+          assert len(urgent) == 1
+          assert mongo().decision_logs.find_one({"run_id": urgent[0]["run_id"], "needs_human": True})
+          PY
+      - name: Stop disposable databases
+        if: always()
+        run: docker compose down --volumes
